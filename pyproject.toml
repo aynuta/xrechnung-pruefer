@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xrechnung-pruefer"
+version = "0.1.0"
+description = "XRechnung / ZUGFeRD (EN 16931) invoice XML validator — CLI and Python client, no dependencies"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Nuh Taspinar" }]
+keywords = ["xrechnung", "zugferd", "en16931", "e-invoicing", "germany", "invoice", "validation", "kosit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Developers",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+xrechnung-pruefer = "xrechnung_pruefer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xrechnung_pruefer*"]
