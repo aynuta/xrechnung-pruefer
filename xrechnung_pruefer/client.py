@@ -17,13 +17,15 @@ class ValidationError(Exception):
         self.body = body
 
 
-def validate(xml, endpoint=DEFAULT_ENDPOINT, timeout=30):
+def validate(xml, endpoint=DEFAULT_ENDPOINT, timeout=30, api_key=None):
     """Bir fatura XML'ini doğrular.
 
     Args:
         xml: XML içeriği (``str`` veya ``bytes``).
         endpoint: Doğrulama ucu; varsayılan herkese açık uç.
         timeout: Saniye cinsinden zaman aşımı.
+        api_key: İsteğe bağlı API anahtarı (``X-API-Key`` başlığı) — ücretsiz
+            kontenjanı yükseltir. Anahtar yoksa anonim kontenjan kullanılır.
 
     Returns:
         dict: ``status`` (OK/FEHLER), ``rechnung`` (başlık alanları),
@@ -39,11 +41,17 @@ def validate(xml, endpoint=DEFAULT_ENDPOINT, timeout=30):
     if not xml.strip():
         raise ValueError("empty XML")
 
+    ustbilgi = {"Content-Type": "application/xml", "User-Agent": USER_AGENT}
+    if api_key:
+        u = str(api_key).strip()
+        if u:
+            ustbilgi["X-API-Key"] = u
+
     req = urllib.request.Request(
         endpoint,
         data=bytes(xml),
         method="POST",
-        headers={"Content-Type": "application/xml", "User-Agent": USER_AGENT},
+        headers=ustbilgi,
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:

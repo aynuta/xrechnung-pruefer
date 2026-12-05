@@ -1,0 +1,43 @@
+name: action-selftest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gueltig:
+    name: gültige Rechnung → Exit 0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Action aus diesem Repo ausführen
+        id: p
+        uses: ./
+        with:
+          paths: examples/rechnung-gueltig.xml
+      - name: Ausgaben prüfen
+        run: |
+          echo "geprüft=${{ steps.p.outputs.geprueft }} · ungültig=${{ steps.p.outputs.ungueltig }}"
+          test "${{ steps.p.outputs.geprueft }}" = "1"
+          test "${{ steps.p.outputs.ungueltig }}" = "0"
+
+  fehlerhaft:
+    name: fehlerhafte Rechnung → Exit 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Action muss die Rechnung ablehnen
+        id: p
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: examples/rechnung-fehlerhaft.xml
+      - name: Exit-Code 1 erzwingen
+        if: steps.p.outcome != 'failure'
+        run: |
+          echo "::error::Die fehlerhafte Rechnung wurde NICHT mit Exit-Code 1 abgelehnt."
+          exit 1
+      - name: Erwartetes Scheitern bestätigt
+        if: steps.p.outcome == 'failure'
+        run: echo "OK — Action hat die fehlerhafte Rechnung mit Exit-Code 1 abgelehnt."

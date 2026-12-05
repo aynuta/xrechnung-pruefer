@@ -43,6 +43,30 @@ Optionen: `--json` (maschinenlesbar), `--endpoint` (eigener Prüfdienst),
 - run: xrechnung-pruefer rechnungen/ --quiet
 ```
 
+## GitHub Action
+
+Fertige Action — prüft alle XML-Rechnungen im Repo und schlägt mit Exit-Code 1 fehl,
+sobald eine Rechnung eine Regel bricht. Optional mit API-Schlüssel (Secret) für
+höhere Kontingente:
+
+```yaml
+name: E-Rechnungen prüfen
+on: [push, pull_request]
+jobs:
+  xrechnung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aynuta/xrechnung-pruefer@main
+        with:
+          paths: rechnungen/            # Datei oder Ordner, mehrere mit Leerzeichen
+          # api-key: ${{ secrets.XRECHNUNG_API_KEY }}
+```
+
+Ergebnis: Schritt-Log mit Datei/Status und den Regelkennungen, Markdown-Tabelle in
+der Job-Zusammenfassung, Ausgaben `geprueft` und `ungueltig`.
+Die Action hat **keine Abhängigkeiten** (nutzt die Bibliothek direkt im Runner-Python).
+
 ## Bibliothek
 
 ```python

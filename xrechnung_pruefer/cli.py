@@ -6,6 +6,7 @@ içeriyor · 2 = dosya/bağlantı hatası.
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -54,6 +55,11 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
     ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="Prüf-Endpunkt (Standard: öffentliche API)")
     ap.add_argument("--timeout", type=float, default=30.0, help="Zeitlimit pro Datei in Sekunden")
+    ap.add_argument(
+        "--api-key",
+        default=os.environ.get("XRECHNUNG_API_KEY") or None,
+        help="API-Schlüssel (X-API-Key) für höhere Kontingente; Standard aus XRECHNUNG_API_KEY",
+    )
     ap.add_argument("--quiet", action="store_true", help="Nur Fehler zeigen")
     a = ap.parse_args(argv)
 
@@ -66,7 +72,7 @@ def main(argv=None):
     hata_oldu = False
     for d in dosyalar:
         try:
-            s = validate(d.read_bytes(), endpoint=a.endpoint, timeout=a.timeout)
+            s = validate(d.read_bytes(), endpoint=a.endpoint, timeout=a.timeout, api_key=a.api_key)
         except (ValidationError, ValueError, OSError) as exc:
             hata_oldu = True
             if not a.quiet:
@@ -75,7 +81,7 @@ def main(argv=None):
             continue
         s["datei"] = str(d)
         sonuclar.append(s)
-        if not a.quiet or not is_valid(s):
+        if not a.json and (not a.quiet or not is_valid(s)):
             insan_ciktisi(d, s)
 
     if a.json:

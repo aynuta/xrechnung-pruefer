@@ -1,0 +1,51 @@
+name: 'XRechnung prüfen (EN 16931)'
+description: >-
+  Prüft XRechnung- und ZUGFeRD-Rechnungen (EN 16931) in der CI und nennt die
+  echten Regelkennungen (BR-DE-15, BR-S-05, BR-CO-13 …) statt nur „ungültig“.
+author: 'Nuh Taspinar'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  paths:
+    description: 'XML-Dateien oder Ordner, mehrere durch Leerzeichen getrennt'
+    required: false
+    default: '.'
+  endpoint:
+    description: 'Prüf-Endpunkt (eigener Dienst möglich)'
+    required: false
+    default: 'https://xrechnungprofi.de/api/validate'
+  timeout:
+    description: 'Zeitlimit pro Datei in Sekunden'
+    required: false
+    default: '30'
+  api-key:
+    description: 'Optionaler API-Schlüssel (X-API-Key) für höhere Kontingente — als Secret übergeben'
+    required: false
+    default: ''
+  extra-args:
+    description: 'Zusätzliche CLI-Argumente, z. B. --quiet'
+    required: false
+    default: ''
+
+outputs:
+  geprueft:
+    description: 'Anzahl geprüfter Dateien'
+    value: ${{ steps.lauf.outputs.geprueft }}
+  ungueltig:
+    description: 'Anzahl Dateien mit Regelverstößen'
+    value: ${{ steps.lauf.outputs.ungueltig }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: lauf
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_ENDPOINT: ${{ inputs.endpoint }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_API_KEY: ${{ inputs['api-key'] }}
+        INPUT_EXTRA_ARGS: ${{ inputs['extra-args'] }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/run-action.sh"
