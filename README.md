@@ -1,6 +1,7 @@
 # xrechnung-pruefer
 
 [![ci](https://github.com/aynuta/xrechnung-pruefer/actions/workflows/ci.yml/badge.svg)](https://github.com/aynuta/xrechnung-pruefer/actions/workflows/ci.yml)
+[![action-selftest](https://github.com/aynuta/xrechnung-pruefer/actions/workflows/action-selftest.yml/badge.svg)](https://github.com/aynuta/xrechnung-pruefer/actions/workflows/action-selftest.yml)
 [![PyPI](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -57,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aynuta/xrechnung-pruefer@main
+      - uses: aynuta/xrechnung-pruefer@v0.1.1
         with:
           paths: rechnungen/            # Datei oder Ordner, mehrere mit Leerzeichen
           # api-key: ${{ secrets.XRECHNUNG_API_KEY }}
