@@ -13,7 +13,7 @@ Keine Abhängigkeiten (nur Standardbibliothek), Python 3.8+, CLI + Bibliothek.
 ## Installation
 
 ```bash
-pip install git+https://github.com/aynuta/xrechnung-pruefer.git
+pip install xrechnung-pruefer
 ```
 
 Oder ohne Installation im geklonten Ordner:
