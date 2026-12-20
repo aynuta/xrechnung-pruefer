@@ -114,6 +114,17 @@ pytest -q                    # offline
 XRECHNUNG_LIVE=1 pytest -q   # zusätzlich gegen die Live-API
 ```
 
+
+## Fehlercode-Datensatz und Web-Widget
+
+- **Datensatz (CC BY 4.0, DOI):** 50 EN-16931-/XRechnung-Fehlercodes mit Feldkennung als CSV/JSON —
+  <https://xrechnungprofi.de/fehlercodes> · DOI [10.5281/zenodo.25427819](https://doi.org/10.5281/zenodo.25427819)
+- **Online prüfen (kostenlos, ohne Anmeldung):** <https://xrechnungprofi.de/xrechnung-pruefen-online>
+- **Widget für die eigene Seite** (JS, kein iframe, keine Cookies):
+  `<script src="https://xrechnungprofi.de/assets/js/xr-embed.js"></script>`
+  — Anleitung: <https://xrechnungprofi.de/einbetten>
+- **API / OpenAPI:** <https://xrechnungprofi.de/openapi.json>
+
 ## Lizenz
 
 MIT — siehe [LICENSE](LICENSE).
